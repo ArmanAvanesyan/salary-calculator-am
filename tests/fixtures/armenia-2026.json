@@ -1,0 +1,29 @@
+{
+  "gross_to_net_cases": [
+    {
+      "gross_salary": 100000,
+      "expected_net_salary": 74000
+    },
+    {
+      "gross_salary": 150000,
+      "expected_net_salary": 111500
+    },
+    {
+      "gross_salary": 300000,
+      "expected_net_salary": 223700
+    },
+    {
+      "gross_salary": 800000,
+      "expected_net_salary": 580700
+    },
+    {
+      "gross_salary": 1200000,
+      "expected_net_salary": 846700
+    },
+    {
+      "gross_salary": 50000,
+      "expected_net_salary": 35250,
+      "note": "Below pension minimum base (75,000 AMD): pension calculated on 75,000 × 5% = 3,750 instead of 50,000 × 5% = 2,500"
+    }
+  ]
+}

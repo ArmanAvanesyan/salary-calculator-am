@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSR Demo — Armenia 2026 Salary Calculator</title>
+    <link rel="stylesheet" href="/widget-page.css" />
+    <script>
+      (function () {
+        var t = localStorage.getItem('demo-theme');
+        var dark = t === 'dark' ||
+          (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="widget-page-header">
+        <h1 class="widget-page-header__title">SSR Demo — Armenia 2026 Salary Calculator</h1>
+      </header>
+
+      <p class="ssr-demo-desc">
+        The server pre-renders the calculation using <code>@salary/core</code> in Node.js. The page is
+        useful without JavaScript. When JS loads, <code>@salary/ssr-enhancer</code> shows the
+        interactive <code>&lt;salary-calculator&gt;</code> and hides the static block.
+      </p>
+
+      <div class="widget-layout">
+        <div class="zone-a">
+          <div class="zone-card">
+            <h2 class="options-card__title">Input</h2>
+            <form method="GET" action="/">
+              <div class="ssr-form-field">
+                <label for="direction">Direction</label>
+                <select id="direction" name="direction">
+                  <option value="gross_to_net" {{SELECTED_GROSS}}>Gross → Net</option>
+                  <option value="net_to_gross" {{SELECTED_NET}}>Net → Gross</option>
+                </select>
+              </div>
+
+              <div class="ssr-form-field">
+                <label for="salary">{{SALARY_LABEL}}</label>
+                <input id="salary" name="salary" type="number" min="0" step="1000" value="{{SALARY_VALUE}}" />
+              </div>
+
+              <div class="ssr-form-field">
+                <label for="pension">Pension</label>
+                <select id="pension" name="pension">
+                  <option value="mandatory" {{SELECTED_MANDATORY}}>Mandatory / Pre-2018</option>
+                  <option value="voluntary" {{SELECTED_VOLUNTARY}}>Voluntary (after 07/2018)</option>
+                  <option value="none" {{SELECTED_NONE}}>Not participating</option>
+                </select>
+              </div>
+
+              <div class="ssr-form-field ssr-form-field--check">
+                <label>
+                  <input name="it" type="checkbox" value="1" {{CHECKED_IT}} />
+                  IT sector tax benefit
+                </label>
+              </div>
+
+              <button type="submit" class="ssr-submit">Recalculate</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="zone-c">
+          <div class="zone-card ssr-result" id="ssr-result">
+            <p class="ssr-result__kicker">{{RESULT_KICKER}}</p>
+            <p class="ssr-result__total">{{RESULT_TOTAL}}</p>
+            <table class="ssr-result__table" aria-label="Deductions">
+              {{RESULT_ROWS}}
+            </table>
+            <p class="ssr-result__note">Pre-rendered on the server. Enable JavaScript for the interactive widget below.</p>
+          </div>
+
+          <div id="wc-container" style="display: none">
+            <p class="ssr-wc-label">Interactive (JavaScript)</p>
+            <salary-calculator
+              id="widget"
+              data-salary-config="{{DATA_SALARY_CONFIG}}"
+              data-salary-locale="en"
+            ></salary-calculator>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/ssr-client.js"></script>
+  </body>
+</html>

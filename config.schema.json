@@ -1,0 +1,48 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Armenia2026Config",
+    "type": "object",
+    "properties": {
+      "taxYear": { "type": "integer", "minimum": 2026 },
+      "incomeTaxRate": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.20 },
+      "rAndDRate": { "type": "number", "default": 0.10 },
+      "pension": {
+        "type": "object",
+        "properties": {
+          "thresholdLow": { "type": "number", "default": 500000 },
+          "rateLow": { "type": "number", "default": 0.05 },
+          "thresholdHigh": { "type": "number", "default": 1125000 },
+          "rateHigh": { "type": "number", "default": 0.10 },
+          "offset": { "type": "number", "default": 25000 },
+          "cap": { "type": "number", "default": 87500 },
+          "minimumBase": { "type": "number", "minimum": 0, "default": 75000 }
+        }
+      },
+      "stampDuty": {
+        "type": "object",
+        "properties": {
+          "bands": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "max": { "type": "number" }, "amount": { "type": "number" } } },
+            "default": [ { "max": 1000000, "amount": 1000 }, { "max": null, "amount": 15000 } ]
+          }
+        }
+      },
+      "healthInsurance": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean", "default": true },
+          "bands": {
+            "type": "array",
+            "items": { "type": "object", "properties": { "max": { "type": "number" }, "employeePay": { "type": "number" } } },
+            "default": [
+              { "max": 200000, "employeePay": 0 },
+              { "max": 500000, "employeePay": 300 },
+              { "max": 1000000, "employeePay": 3300 },
+              { "max": null, "employeePay": 10800 }
+            ]
+          }
+        }
+      }
+    }
+  }

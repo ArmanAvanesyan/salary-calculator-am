@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pnpm install:*)",
+      "Bash(node \"C:/Users/arman/PyCharmMiscProject/salary-calculator-am/node_modules/.pnpm/vite@5.4.21_@types+node@22.19.16/node_modules/vite/bin/vite.js\" --version)",
+      "Bash(pnpm exec:*)",
+      "Bash(pnpm repo:check)",
+      "Bash(xargs ls:*)",
+      "Bash(grep -r \"color\\\\|background\\\\|#[0-9a-f]\\\\{3,6\\\\}\" /c/Users/arman/PyCharmMiscProject/salary-calculator-am/packages/web-component/src/salary-calculator-element.ts)",
+      "Bash(pnpm type-check:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm test:*)",
+      "Bash(xargs grep:*)",
+      "Bash(xargs cat:*)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d.get\\(''''description'''',''''''''\\)\\)\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''scripts:'''', list\\(d.get\\(''''scripts'''',{}\\).keys\\(\\)\\)\\)\" ls \"/c/Users/arman/PyCharmMiscProject/salary-calculator-am/packages/demo-widget-chrome/src/\")"
+    ]
+  }
+}

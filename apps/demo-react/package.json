@@ -1,0 +1,26 @@
+{
+  "name": "@salary/demo-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4177",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4177"
+  },
+  "dependencies": {
+    "@salary/demo-widget-chrome": "workspace:*",
+    "@salary/react": "workspace:*",
+    "@salary/web-component": "workspace:*",
+    "hrm_ui_lib": "^3.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yup": "^1.7.0"
+  },
+  "devDependencies": {
+    "@salary/core": "workspace:*",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^18.3.6",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.18"
+  }
+}

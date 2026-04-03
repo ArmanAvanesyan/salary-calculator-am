@@ -1,0 +1,23 @@
+{
+  "name": "@salary/demo-ssr",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "vite build",
+    "build": "pnpm build:client && tsup src/server.ts --format esm --no-dts --clean --outDir dist",
+    "dev": "pnpm build:client && tsx src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@salary/core": "workspace:*",
+    "@salary/demo-widget-chrome": "workspace:*",
+    "@salary/ssr-enhancer": "workspace:*",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.3",
+    "vite": "^5.4.18"
+  }
+}

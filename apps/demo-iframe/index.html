@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salary Calculator — Armenia 2026 (Iframe demo)</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; }
+      #salary-frame { display: block; width: 100%; height: 100%; border: none; }
+    </style>
+  </head>
+  <body>
+    <iframe
+      id="salary-frame"
+      title="Salary calculator (sandboxed)"
+      sandbox="allow-same-origin allow-scripts allow-forms"
+    ></iframe>
+    <script type="module" src="/src/host.ts"></script>
+  </body>
+</html>

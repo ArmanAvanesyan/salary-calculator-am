@@ -1,0 +1,12 @@
+# Normalize line endings on checkout/commit (cross-platform)
+* text=auto eol=lf
+
+# Sources and docs
+*.{ts,tsx,js,mjs,cjs,jsx,json,yml,yaml,md,html,css} text eol=lf
+*.{sh,bash} text eol=lf
+
+pnpm-lock.yaml text eol=lf
+
+# Binary assets (extend when you add images/fonts)
+*.{svg,webmanifest} text eol=lf
+*.{png,jpg,jpeg,gif,webp,ico,woff,woff2,ttf,eot} binary

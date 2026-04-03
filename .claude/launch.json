@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web-component dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "node_modules/.pnpm/vite@5.4.21_@types+node@22.19.16/node_modules/vite/bin/vite.js",
+        "--host", "127.0.0.1",
+        "--port", "4173",
+        "apps/demo-web"
+      ],
+      "port": 4173
+    }
+  ]
+}
